@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102d33">
+  <meta name="description" content="세 개의 당일 코스 중 하나를 골라 여행하고, QR 미션으로 장항 시간여행 패스를 완성하세요.">
+  <meta property="og:title" content="장항 시간여행 패스">
+  <meta property="og:description" content="사진 검표로 도장 세 개를 모으는 장항 당일 여행.">
+  <meta property="og:image" content="https://maker240305.github.io/janghang-time-pass/assets/janghang-line-train.webp">
+  <title>장항 시간여행 패스</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="logo" href="./" aria-label="RE:장항 홈"><span class="logo-mark" aria-hidden="true">✦</span><span>RE:장항</span></a>
+      <button id="show-qr" class="header-button" type="button"><span class="qr-icon" aria-hidden="true"></span>발표용 QR</button>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section id="boarding" class="landing">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 서천 장항 · 당일 여행</p>
+          <h1>장항<br> 시간여행 패스</h1>
+          <p class="hero-sub">한 코스를 골라 정거장마다 사진을 찍고,<br> 나만의 장항 승차권에 검표 도장을 모으세요.</p>
+        </div>
+        <div class="hero-photo">
+          <img src="./assets/janghang-line-train.webp" alt="수원역에 진입하는 장항선 새마을호 열차" width="1280" height="851" fetchpriority="high">
+          <span class="photo-label">장항선 새마을호</span>
+        </div>
+      </div>
+
+      <div class="route-panel">
+        <div class="route-intro">
+          <h2>어떤 장항을 만나볼까요?</h2>
+          <p>세 가지 당일 코스 중 하나를 선택하세요.</p>
+        </div>
+        <div class="route-options" id="route-options"></div>
+        <p class="route-note"><span aria-hidden="true">✿</span> 맥문동 꽃 도장은 축제 기간의 추가 미션입니다.</p>
+      </div>
+    </section>
+
+    <section id="journey" class="journey" hidden>
+      <div id="pass" class="pass" aria-labelledby="route-name">
+        <div class="pass-header">
+          <button type="button" id="choose-route" class="text-button">코스 선택</button>
+          <span id="pass-mode" class="pass-mode">디지털 승차권</span>
+        </div>
+        <div class="ticket-body">
+          <div class="pass-title">
+            <p class="eyebrow" id="route-kicker"></p>
+            <h1 id="route-name"></h1>
+            <dl class="ticket-stations">
+              <div><dt>출발</dt><dd id="ticket-from"></dd></div>
+              <div><dt>도착</dt><dd id="ticket-to"></dd></div>
+            </dl>
+          </div>
+          <div class="ticket-stub">
+            <span class="stub-label">검표란</span>
+            <div class="ticket-punch" id="ticket-punch">
+              <strong id="punch-stamp"></strong><span>검표 완료</span>
+            </div>
+            <span class="stub-empty" id="stub-empty">검표 대기</span>
+            <div class="stamp-counter" aria-label="모은 도장"><strong id="stamp-count">0</strong><span> / 3</span></div>
+          </div>
+        </div>
+        <div class="track">
+          <div class="track-axis" id="track-axis">
+            <div class="rails" aria-hidden="true"></div>
+            <div class="rail-progress" aria-hidden="true"></div>
+            <div class="train" id="train" aria-hidden="true"><i class="train-car"></i><i class="train-engine"></i><i class="train-light"></i></div>
+          </div>
+          <ol id="rail-stops" class="rail-stops"></ol>
+        </div>
+      </div>
+
+      <div class="journey-detail">
+        <p id="notice" class="notice" role="status" hidden></p>
+        <div id="stop-panel" class="detail-card">
+          <div class="detail-heading"><h2>정거장별 사진 검표</h2><span>필수 3개</span></div>
+          <div id="stop-list" class="stop-list"></div>
+          <div id="festival" class="festival" hidden></div>
+          <figure id="last-photo" class="last-photo" hidden>
+            <img id="last-photo-image" alt="최근 검표에 사용한 사진" width="86" height="62">
+            <figcaption id="last-photo-caption"></figcaption>
+          </figure>
+        </div>
+        <section id="arrival" class="arrival" hidden aria-labelledby="arrival-title">
+          <div class="arrival-top">
+            <span class="arrival-seal" aria-hidden="true">✦</span>
+            <p class="eyebrow">JANGHANG · ARRIVED</p>
+            <h2 id="arrival-title" tabindex="-1">장항에 도착했어요!</h2>
+            <p>선택한 코스의 도장 세 개를 모두 모았습니다.</p>
+            <div class="arrival-stamps" id="arrival-stamps"></div>
+          </div>
+          <form id="memory-form" class="memory">
+            <label for="memory-text">오늘 기억에 남은 장항은?</label>
+            <textarea id="memory-text" maxlength="140" rows="2" placeholder="기억에 남은 장면을 한 줄로 남겨보세요."></textarea>
+            <button type="submit" class="primary">승차권에 기록하기</button>
+          </form>
+          <p id="memory-saved" class="memory-saved" role="status" hidden></p>
+          <button type="button" id="show-share" class="secondary share-trigger">사진과 승차권 보내기</button>
+        </section>
+      </div>
+    </section>
+
+    <footer>
+      <p>RE:장항 <span>·</span> 관광과 문화 발표 시연</p>
+      <details class="photo-credits">
+        <summary>사진 출처</summary>
+        <ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Janghang_line_saemaeul_train.JPG">장항선 새마을호 · 충북선 무궁화호</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · WebP 변환</li>
+        </ul>
+      </details>
+      <button type="button" id="reset-pass" class="reset-trigger" hidden>기록 초기화</button>
+    </footer>
+  </main>
+
+  <dialog id="mission-dialog" class="sheet" aria-labelledby="mission-title">
+    <div class="sheet-content">
+      <button type="button" class="x" data-close="mission-dialog" aria-label="미션 닫기">×</button>
+      <p class="eyebrow" id="mission-kicker"></p>
+      <h2 id="mission-title"></h2>
+      <div class="camera-frame">
+        <video id="camera-preview" aria-label="카메라 미리보기" playsinline muted autoplay hidden></video>
+        <div id="camera-placeholder" aria-hidden="true"><span></span></div>
+        <div class="viewfinder" aria-hidden="true"></div>
+      </div>
+      <p id="mission-intro" class="mission-intro"></p>
+      <p id="photo-prompt" class="photo-prompt"></p>
+      <p class="feedback" id="mission-feedback" role="status" hidden></p>
+      <button type="button" id="start-camera" class="primary">카메라 켜기</button>
+      <button type="button" id="take-photo" class="primary" hidden>사진 찍고 검표하기</button>
+      <button type="button" id="device-camera" class="secondary device-camera">기기 카메라로 촬영</button>
+      <input type="file" id="photo-file" accept="image/*" capture="environment" hidden>
+      <p class="photo-privacy">촬영한 사진은 현재 탭에서만 표시돼요.</p>
+    </div>
+  </dialog>
+
+  <dialog id="qr-dialog" class="sheet qr-sheet" aria-labelledby="qr-title">
+    <div class="sheet-content">
+      <button type="button" class="x" data-close="qr-dialog" aria-label="QR 닫기">×</button>
+      <p class="eyebrow">휴대폰 카메라로 스캔</p>
+      <h2 id="qr-title">발표용 QR</h2>
+      <label for="qr-target" class="sr-only">보여줄 QR 선택</label>
+      <select id="qr-target"></select>
+      <canvas id="qr-image" role="img" aria-label="선택한 체험으로 연결되는 QR 코드"></canvas>
+      <p class="qr-description" id="qr-description"></p>
+      <div class="qr-actions"><a class="primary" id="qr-open" href="./">휴대폰에서 체험 열기</a><a id="qr-download" class="secondary" href="#" download>QR 이미지 저장</a></div>
+    </div>
+  </dialog>
+  <dialog id="share-dialog" class="sheet" aria-labelledby="share-title">
+    <div class="sheet-content">
+      <button type="button" class="x" data-close="share-dialog" aria-label="공유 화면 닫기">×</button>
+      <p class="eyebrow">발표 시연 · 공유 미리보기</p>
+      <h2 id="share-title">사진과 승차권 보내기</h2>
+      <div class="share-card">
+        <figure class="share-photo">
+          <img id="share-photo" alt="" width="480" height="280">
+          <figcaption id="share-photo-label"></figcaption>
+        </figure>
+        <div class="share-ticket">
+          <div>
+            <p class="share-pass-label">RE:장항 승차권</p>
+            <strong id="share-route"></strong>
+            <p id="share-stamps"></p>
+          </div>
+          <div class="share-stub"><strong>3/3</strong><span>완주</span></div>
+        </div>
+      </div>
+      <button type="button" id="demo-send" class="primary">보내기</button>
+      <p id="share-feedback" class="share-feedback" role="status" hidden></p>
+    </div>
+  </dialog>
+
+  <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <div class="sheet-content">
+      <h2 id="reset-title">기록을 초기화할까요?</h2>
+      <p id="reset-description" class="reset-description">이 브라우저에 남은 도장과 여행 기록을 지우고 첫 화면에서 다시 시작합니다.</p>
+      <div class="qr-actions">
+        <button type="button" class="secondary" data-close="reset-dialog" autofocus>취소</button>
+        <button type="button" id="confirm-reset" class="primary">초기화</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
